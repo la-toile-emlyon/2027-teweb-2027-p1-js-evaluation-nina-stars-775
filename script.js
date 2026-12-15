@@ -3,24 +3,41 @@ let products;
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   console.log(data);
   products = data.products;
-
+     // Affiche la barre de contrôle
+  document.querySelector(".controls").classList.remove("hidden");
   // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
-  console.log(products);
+  // console.log(products);
 // let product = products[0];
 let containerCard = document.querySelector('#productsContainer');
 
+
+
+ 
+ 
+
+
+let favorites = [];
+
+const sortSelect = document.querySelector("#sort-products");
+const brandRadios = document.querySelectorAll('input[name="brand"]');
+const maxPriceInput = document.querySelector("#max-price");
+const searchInput = document.querySelector("#search-products");
+
 function createProductCard() {
-  containerCard.innerHTML = '';
-  products.forEach(product => {
-  let card = `
-     <article class="product-card">
+ containerCard.innerHTML= ""; 
+
+  const isFavorite = favorites.includes(products.id);
+  
+    products.forEach(product => {
+  
+    let cardProduct = `<article class="product-card">
           <div class="product-image">
      
             <img src="${product.thumbnail}" alt="${product.title}, vue de face">
           </div>
           <div class="product-info">
             <p class="product-brand">${product.brand}</p>
-            <a href="product.html" class="product-link">  
+            <a href="product.html?id=${product.id}" class="product-link">  
             <h3>${product.title}</h3></a>
             <p class="product-description">${product.description}</p>
             <div class="product-meta flex align-center space-between">
@@ -36,41 +53,25 @@ function createProductCard() {
               <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
             </button>
           </div>
-    </article>`
-    containerCard.insertAdjacentHTML('beforeend', card)
+    </article>`;
 
-    // 3.a Bouton ajouter aux favoris
-    
-     });
-    
-        
-      let buttonFavoris = document.querySelectorAll(".favorite-button");
-      // console.log(buttonFavoris);
-      // console.log(buttonFavoris.length);
-      
+    containerCard.insertAdjacentHTML("beforeend", cardProduct);
+  });
+
+    // 3.a Bouton ajouter aux favoris        
+      let buttonFavoris = document.querySelectorAll(".favorite-button");     
       buttonFavoris.forEach(button => {
         button.addEventListener("click", () => {
           let carte = button.closest(".product-card");
           carte.classList.toggle("is-favorite");
     
-          // const idproduct = Number(button.dataset.id);
-          // let favoris = getFavorites();
-          // if (favoris.includes(idproduct)) {
-          // const position = favoris.indexOf(idproduct); 
-          // favoris.splice(position, 1); 
-          // } else {
-          // favoris.push(idproduct);
-          // }
-
-          // saveFavorites(favoris);
            });
    
-        
- });
-  };
+      });
+  }
+  
 
-    
-      createProductCard()
+createProductCard(products);
 
     
    
@@ -81,76 +82,40 @@ document.getElementById('search-products').addEventListener('input', (event) => 
     createProductCard(products.filter((p) => p.name.includes(texte)));
 });
  
-// let buttonPrixCroissant = document.getElementById('sort-products');
-// if (buttonPrixCroissant.value="price-ascending") {
-//   buttonPrixCroissant.addEventListener('click', function() {
-//   products.sort((a, b) => a.id - b.id);
- 
-//   createProductCard(products);
-// });
-// }
 
 
 
 
 
-     
-        
-        let prixCroissant = document.querySelector('#sort-products');
-        if (prixCroissants.value === "price-ascending") {
-        
-          // containerCard.innerHTML="";
-        // Écouter le changement de sélection par l'utilisateur
-           prixCroissant.addEventListener('change', function() {
-            products.sort((a, b) => a.price - b.price);
- 
-            // createProductCard();
-             });
-          };
-          if (prixCroissant.value === "price-descending") {
-            // containerCard.innerHTML="";
-          // Écouter le changement de sélection par l'utilisateur
-             prixCroissant.addEventListener('change', function() {
-              products.sort((a, b) => b.price - a.price);
-             })
-            }
-            if (prixCroissant.value === "rating-descending") {
-              // containerCard.innerHTML="";
-            // Écouter le changement de sélection par l'utilisateur
-               prixCroissant.addEventListener('change', function() {
-                products.sort((a, b) => b.rating - a.rating);
-               })
-              }
-              if(prixCroissant.value === "rating-ascending") {
-                // containerCard.innerHTML="";
-              // Écouter le changement de sélection par l'utilisateur
-                 prixCroissant.addEventListener('change', function() {
-                  products.sort((a, b) => a.rating - b.rating);
-                 })
-                }
-                if(prixcroissant.value === "alphabetical"){
-                  // containerCard.innerHTML="";
-                // Écouter le changement de sélection par l'utilisateur
-                   prixCroissant.addEventListener('change', function() {
-                    products.sort((a, b) => a.title.localeCompare(b.title));
-                   })
-                  }
+
+function updateProducts() {
+  const texte = searchInput.value.trim().toLowerCase();
+  const brand = document.querySelector('input[name="brand"]:checked')?.value;
+  const maxPrice = Number(maxPriceInput.value);     
+  // filter() renvoie un nouveau tableau : products n'est jamais modifié
+  const result = products.filter(p =>
+    p.title.toLowerCase().includes(texte) &&
+    (!brand || p.brand === brand) &&
+    p.price <= maxPrice
+  );
+
+  switch (sortSelect.value) {
+    case "price-ascending":   result.sort((a, b) => a.price - b.price); break;
+    case "price-descending":  result.sort((a, b) => b.price - a.price); break;
+    case "rating-ascending":  result.sort((a, b) => a.rating - b.rating); break;
+    case "rating-descending": result.sort((a, b) => b.rating - a.rating); break;
+    case "alphabetical":      result.sort((a, b) => a.title.localeCompare(b.title)); break;
+  }
+
+  createProductCard(result);
+}
       
-    
 
+// Les écouteurs sont posés une seule fois, hors du fetch ; ils lisent l'état actuel des contrôles
+searchInput.addEventListener("input", updateProducts);
+sortSelect.addEventListener("change", updateProducts);
+brandRadios.forEach(radio => radio.addEventListener("change", updateProducts));
+maxPriceInput.addEventListener("input", updateProducts);
 
-
-
-      products.forEach(product => {
-        
-        let brandTrie = document.querySelector('.brand-options');
-        if (brandTrie.value === product.brand.value) {
-        
-      // container.innerHTML="";
-        // Écouter le changement de sélection par l'utilisateur
-        brandTrie.addEventListener('change', createProductCard);
-        };
-        });
-      
 
 });
