@@ -23,7 +23,7 @@ const brandRadios = document.querySelectorAll('input[name="brand"]');
 const maxPriceInput = document.querySelector("#max-price");
 const searchInput = document.querySelector("#search-products");
 
-function createProductCard() {
+function createProductCard(products) {
  containerCard.innerHTML= ""; 
 
   const isFavorite = favorites.includes(products.id);
