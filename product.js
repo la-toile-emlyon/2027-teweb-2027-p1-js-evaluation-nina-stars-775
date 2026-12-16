@@ -61,10 +61,10 @@ function afficherProduit(product) {
             <label for="quantity">Quantité</label>
             <input id="quantity" name="quantity" type="number" min="1" max="25" value="1">
           </div>
-          <button class="button button-primary product-add-button" type="button">
-          
+          <button class="button button-primary product-add-button" type="button">          
             <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             Ajouter au panier
+            <a href="cart.html?id=${product.id}" class="product-link">
           </button>
         </div>
         <p class="product-reference">Référence produit : 121</p>
