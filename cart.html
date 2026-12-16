@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez notre sélection de smartphones.">
+  <title>Le panier — Boutique de smartphones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+    <title>Votre panier</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container flex align-center space-between">
+            <a class="brand-logo" href="" aria-label="La Toile, accueil">la toile<span>.</span></a>
+            <nav aria-label="Navigation principale">
+                <ul class="main-menu flex align-center">
+                    <li><a href="index.html">Accueil</a></li>          
+                    <li><a href="cart.html">Votre panier</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="cart-page container">
+        <h1>Votre panier</h1>
+        <p id="cart-empty" class="hidden">Votre panier est vide. <a href="index.html#produits"><strong>Voir les smartphones</strong></a></p>
+        <div id="cart-content" class="hidden">
+            <section id="cart-items" aria-label="Produits du panier"></section>
+            <div class="cart-summary">
+                <button id="cart-clear" class="button button-light" type="button">Vider le panier</button>
+                <p>Total : <span id="cart-total">0 €</span></p>
+            </div>
+        </div>
+
+    </main>
+      <footer class="site-footer" id="contact">
+    <div class="container footer-content flex flex-wrap space-between">
+      <section class="footer-section">
+        <a class="brand-logo footer-logo" href="index.html">la toile<span>.</span></a>
+        <p>La technologie qui vous ressemble.</p>
+      </section>
+      <section class="footer-section">
+        <h2>Besoin d’aide ?</h2>
+        <p><a href="index.html#contact">Contactez notre équipe</a></p>
+      </section>
+    </div>
+    <p class="copyright">© La Toile</p>
+  </footer>
+  <script src="cart.js"></script>
+</body>
+</html>

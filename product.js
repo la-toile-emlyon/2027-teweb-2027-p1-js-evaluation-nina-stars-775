@@ -49,7 +49,7 @@ function afficherProduit(product) {
             <i class="fa-regular fa-star"></i>
             <i class="fa-regular fa-star"></i>
           </span>
-          <span>2,83 / 5</span>
+          <span>${product.rating} / 5</span>
         </div>
 
         <p class="product-price">${product.price}&nbsp;€</p>
@@ -58,10 +58,11 @@ function afficherProduit(product) {
 
         <div class="product-purchase">
           <div class="product-quantity">
-            <label for="quantity">${product.stocks}</label>
+            <label for="quantity">Quantité</label>
             <input id="quantity" name="quantity" type="number" min="1" max="25" value="1">
           </div>
           <button class="button button-primary product-add-button" type="button">
+          
             <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
             Ajouter au panier
           </button>
@@ -75,6 +76,50 @@ function afficherProduit(product) {
 }
 afficherProduit(product)
 
+// remplir le panier
+let cart = []; // [{ id, title, price, quantity }]
+
+const addButton = document.querySelector(".product-add-button");
+const quantityInput = document.querySelector("#quantity");
+
+/**
+ * Rôle : ajoute un produit au panier (ou augmente sa quantité s'il y est déjà)
+ * Paramètres : product (Object), quantity (Number)
+ */
+function addToCart(product, quantity) {
+  const item = cart.find(i => i.id === product.id);
+
+  if (item) {
+    // déjà dans le panier : on cumule, sans dépasser le stock
+    item.quantity = Math.min(item.quantity + quantity, product.stock);
+  } else {
+    cart.push({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      quantity: quantity,
+    });
+  }
+}
+
+// À placer dans le .then, une fois `product` trouvé :
+addButton.addEventListener("click", () => {
+  const quantity = Number(quantityInput.value);
+
+  if (quantity < 1 || quantity > product.stock) {
+    alert(`Quantité invalide (1 à ${product.stock}).`);
+    return;
+  }
+
+  addToCart(product, quantity);
+  console.log(cart); // pour vérifier
+
+  // Petit retour visuel pour l'utilisateur
+  addButton.textContent = "Ajouté ✔";
+  setTimeout(() => {
+    addButton.innerHTML = '<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Ajouter au panier';
+  }, 1500);
+});
 
 
 });
