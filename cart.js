@@ -138,5 +138,5 @@ fetch("data/smartphones/products.JSON")
   
 .catch(error => {
 console.error(error);
-cartContainer.innerHTML = "<p>Impossible de charger le panier.</p>";
+containerCard.innerHTML = "<p>Impossible de charger le panier.</p>";
   });
