@@ -134,7 +134,7 @@ fetch("data/smartphones/products.JSON")
    products = data.products;
   displayCart()
     // console.log(product);
-    });
+    })
   
 // .catch(error => {
 // console.error(error);
