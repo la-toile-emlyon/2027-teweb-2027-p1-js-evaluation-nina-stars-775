@@ -134,9 +134,9 @@ fetch("data/smartphones/products.JSON")
    products = data.products;
   displayCart()
     // console.log(product);
-    })
+    });
   
-.catch(error => {
-console.error(error);
-containerCard.innerHTML = "<p>Impossible de charger le panier.</p>";
-  });
+// .catch(error => {
+// console.error(error);
+// containerCard.innerHTML = "<p>Impossible de charger le panier.</p>";
+//   });
