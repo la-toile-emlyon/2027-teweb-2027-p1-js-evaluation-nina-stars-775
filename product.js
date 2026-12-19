@@ -1,14 +1,21 @@
+
 const params = new URLSearchParams(document.location.search)
 const productId = Number(params.get("id"))
-
+let products = [];
 
 fetch("data/smartphones/products.json")
   .then(res => res.json())
   .then(data => {
     const product = data.products.find(p => p.id === productId)
     console.log(product);
+    
+
+
 
 // ÉCRIRE VOTRE JS ICI
+// LE PRODUIT RECUPERE
+
+
 
 function afficherProduit(product) {
   
@@ -76,52 +83,50 @@ function afficherProduit(product) {
 }
 afficherProduit(product)
 
-// remplir le panier
-let cart = []; // [{ id, title, price, quantity }]
 
-const addButton = document.querySelector(".product-add-button");
-const quantityInput = document.querySelector("#quantity");
-
-/**
- * Rôle : ajoute un produit au panier (ou augmente sa quantité s'il y est déjà)
- * Paramètres : product (Object), quantity (Number)
- */
-function addToCart(product, quantity) {
-  const item = cart.find(i => i.id === product.id);
-
-  if (item) {
-    // déjà dans le panier : on cumule, sans dépasser le stock
-    item.quantity = Math.min(item.quantity + quantity, product.stock);
-  } else {
-    cart.push({
-      id: product.id,
-      title: product.title,
-      price: product.price,
-      quantity: quantity,
-    });
-  }
+// // remplir le panier
+// let cart = []; // [{ id, title, price, quantity }]
+/* ---------- Panier (partagé avec cart.html via localStorage) ---------- */
+function getCart() {
+  return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
-// À placer dans le .then, une fois `product` trouvé :
-addButton.addEventListener("click", () => {
-  const quantity = Number(quantityInput.value);
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
 
-  if (quantity < 1 || quantity > product.stock) {
-    alert(`Quantité invalide (1 à ${product.stock}).`);
-    return;
+
+/**
+ * Rôle : ajoute un produit au panier (cumule la quantité sans dépasser le stock)
+ */
+function addToCart(product, quantity) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === product.id);
+  if (item) {
+    item.quantity = Math.min(item.quantity + quantity, product.stock);
+  } else {
+    cart.push({ id: product.id, quantity });
   }
+  saveCart(cart);
+}
 
-  addToCart(product, quantity);
-  console.log(cart); // pour vérifier
+function setupAddToCart(product) {
+  const addButton = document.querySelector(".product-add-button");
+  const quantityInput = document.querySelector("#quantity");
+  const originalHTML = addButton.innerHTML;
 
-  // Petit retour visuel pour l'utilisateur
-  addButton.textContent = "Ajouté ✔";
-  setTimeout(() => {
-    addButton.innerHTML = '<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Ajouter au panier';
-  }, 1500);
-});
-
-
+  addButton.addEventListener("click", () => {
+    const quantity = Number(quantityInput.value);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > product.stock) {
+      alert(`Quantité invalide (1 à ${product.stock}).`);
+      return;
+    }
+    addToCart(product, quantity);
+    addButton.textContent = "Ajouté ✔";
+    setTimeout(() => (addButton.innerHTML = originalHTML), 1500);
+  });
+}
+setupAddToCart(product);
 
 
 });
